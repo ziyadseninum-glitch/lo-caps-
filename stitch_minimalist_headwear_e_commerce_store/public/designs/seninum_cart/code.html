@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shopping cart — Seninum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F5EF',
+        'warm-sand': '#E8DFD0',
+        'muted-taupe': '#B7A98F',
+        'deep-olive': '#292820',
+        'obsidian': '#171717',
+        'light-primary': '#292820',
+        'light-on-primary': '#F8F5EF',
+        'light-secondary': '#B7A98F',
+        'light-on-secondary': '#171717',
+        'light-surface': '#F8F5EF',
+        'light-surface-container-low': '#F3F0EA',
+        'light-surface-container': '#E8DFD0',
+        'light-surface-container-high': '#EAE1D2',
+        'light-on-surface': '#171717',
+        'light-on-surface-variant': '#4B463B',
+        'light-outline': '#7D766A',
+        'light-outline-variant': '#CEC5B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0em', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/designs/button-interactions.css"></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-deep-olive text-warm-ivory border-b border-muted-taupe/30">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl py-xs flex items-center justify-center text-center">
+        <p data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-widest text-warm-sand">
+          New arrivals: Everyday caps at ₹599  ·  WhatsApp Concierge: 9633583766
+        </p>
+      </div>
+    </div>
+
+    <!-- Navbar (Shared Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl h-16 flex items-center justify-between gap-md">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="/" target="_top" aria-label="Seninum Home" class="inline-flex items-center text-light-on-surface hover:opacity-80 transition-opacity duration-state-change">
+          <svg width="44" height="32" viewBox="0 0 64 46" fill="none" aria-hidden="true" class="shrink-0">
+            <ellipse cx="27" cy="7" rx="3.2" ry="1.8" fill="currentColor"></ellipse>
+            <path d="M22.2 9.2C14.2 11.4 9.5 18.4 9.5 28.4C9.5 29.4 10.3 30 11.3 29.8L19.4 28.2C19.2 21.4 21.4 14.2 25.2 9.4C24.2 9 23.2 9 22.2 9.2Z" fill="currentColor"></path>
+            <path d="M27.6 9.6C23.6 14.4 21.6 21.2 21.8 27.6L38.4 24.4C37.8 18 34.8 12.4 30 9.4C29.2 9.2 28.4 9.3 27.6 9.6Z" fill="currentColor"></path>
+            <path d="M32.8 9.9C37.4 13.2 40 18.6 40.6 24.2L46.8 24.6C46.2 17 41.2 11.2 32.8 9.9Z" fill="currentColor"></path>
+            <path d="M18.2 30.8C23.2 28.4 31.8 26.2 39.2 26C46.2 25.8 52.8 29.6 56.2 35.2C57.4 37.2 55.6 39.4 53.2 38.6C50.4 37.6 48.2 35.2 45.2 34.2C41.2 32.8 36.8 35.2 32.6 37.8C28.4 40.4 23.6 38.4 18.2 30.8ZM47.2 33.4C49.6 34.2 51.4 35.6 53.4 36.6C51.2 33.2 47.8 31 44.2 30.8C45.2 31.6 46.2 32.6 47.2 33.4Z" fill="currentColor"></path>
+          </svg>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="/" target="_top" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="/#featured" target="_top" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Shop</span>
+          </a>
+          <a href="/#best-sellers" target="_top" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Best Sellers</span>
+          </a>
+          <a href="#footer-contact" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <a href="/#featured" target="_top" aria-label="Search caps" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+
+          <a href="/wishlist" target="_top" aria-label="Open wishlist" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span id="wishlist-count" data-design-text-token="label-sm" class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+
+          <a href="#cart-main" aria-label="Shopping cart" aria-current="page" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" data-design-text-token="label-sm" class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="mobile-nav" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface px-lg py-md flex flex-col gap-md">
+        <a href="/" target="_top" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Home</a>
+        <a href="/#featured" target="_top" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Shop</a>
+        <a href="/#best-sellers" target="_top" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Best Sellers</a>
+        <a href="#footer-contact" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Contact</a>
+      </div>
+    </header>
+
+    <main id="cart-main" class="flex-1">
+      <!-- Breadcrumb -->
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl pt-lg pb-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-label-sm uppercase text-light-on-surface-variant">
+          <a href="/" target="_top" class="hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Home</span>
+          </a>
+          <span aria-hidden="true">/</span>
+          <span data-design-text-token="label-sm" class="text-light-on-surface">Shopping cart</span>
+        </nav>
+      </div>
+
+      <!-- Cart Content -->
+      <section class="max-w-7xl mx-auto px-lg md:px-2xl pb-3xl cart-page-grid">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm pb-lg border-b border-light-outline-variant cart-page-title">
+          <div>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+              your cart
+            </h1>
+          </div>
+          <p id="cart-header-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+            2 items
+          </p>
+        </div>
+
+        <!-- Free Shipping Progress Banner -->
+        <div id="shipping-progress-banner" class="mt-lg bg-light-surface-container-low border border-light-outline-variant rounded-lg p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">local_shipping</span>
+              <p id="shipping-progress-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Add <span class="font-mono font-medium tabular-nums">₹801</span> more for complimentary express shipping.
+              </p>
+            </div>
+            <span id="shipping-progress-pct" data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">60%</span>
+          </div>
+          <div class="w-full h-1.5 bg-light-surface-container rounded-full overflow-hidden">
+            <div id="shipping-progress-bar" class="h-full bg-light-primary rounded-full" style="width: 60%;"></div>
+          </div>
+        </div>
+
+        <div class="mt-xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start cart-items-grid">
+          <!-- Left Column: Cart Items / Empty State -->
+          <div class="lg:col-span-7 flex flex-col gap-lg">
+            <div id="cart-items-list" class="flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
+              <!-- Item 1 -->
+              <article data-cart-item data-item-id="twill-sand" data-item-name="01 Unstructured Twill" data-item-variant="Warm Ivory · One Size" data-item-price="599" class="py-lg first:pt-0 flex gap-md sm:gap-lg items-start">
+                <a href="/product" target="_top" class="w-24 h-28 sm:w-28 sm:h-32 rounded-lg bg-light-surface-container overflow-hidden shrink-0 block">
+                  <img src="images/image_1.png" alt="01 Unstructured Twill Cap in Warm Ivory" class="w-full h-full object-cover transition-transform duration-image-hover hover:scale-105">
+                </a>
+
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-md">
+                  <div class="flex items-start justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                      <a href="/product" target="_top" class="hover:opacity-75 transition-opacity duration-state-change">
+                        <h2 data-design-text-token="title-lg" class="font-title text-title-lg font-medium text-light-on-surface">
+                          01 Unstructured Twill
+                        </h2>
+                      </a>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                        Warm Ivory  ·  One Size
+                      </p>
+                      <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+                        ₹599 each
+                      </p>
+                    </div>
+
+                    <div class="flex items-center gap-xs shrink-0">
+                      <button type="button" data-move-wishlist aria-label="Save 01 Unstructured Twill to wishlist" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                      </button>
+                      <button type="button" data-remove-item aria-label="Remove 01 Unstructured Twill from cart" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-md">
+                    <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface">
+                      <button type="button" data-qty-dec aria-label="Decrease quantity of 01 Unstructured Twill" class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span data-qty-val data-design-text-token="mono-md" class="w-9 text-center font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+                      <button type="button" data-qty-inc aria-label="Increase quantity of 01 Unstructured Twill" class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <p data-line-total data-design-text-token="mono-md" class="font-mono text-mono-md font-medium text-light-on-surface tabular-nums">
+                      ₹599
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Item 2 -->
+              <article data-cart-item data-item-id="olive-panel" data-item-name="02 Deep Olive 6-Panel" data-item-variant="Deep Olive · Deep Crown" data-item-price="599" class="py-lg flex gap-md sm:gap-lg items-start">
+                <a href="/product" target="_top" class="w-24 h-28 sm:w-28 sm:h-32 rounded-lg bg-light-surface-container overflow-hidden shrink-0 block">
+                  <img src="images/image_2.png" alt="02 Deep Olive 6-Panel Cap" class="w-full h-full object-cover transition-transform duration-image-hover hover:scale-105">
+                </a>
+
+                <div class="flex-1 min-w-0 flex flex-col justify-between gap-md">
+                  <div class="flex items-start justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                      <a href="/product" target="_top" class="hover:opacity-75 transition-opacity duration-state-change">
+                        <h2 data-design-text-token="title-lg" class="font-title text-title-lg font-medium text-light-on-surface">
+                          02 Deep Olive 6-Panel
+                        </h2>
+                      </a>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                        Deep Olive  ·  Deep Crown
+                      </p>
+                      <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+                        ₹599 each
+                      </p>
+                    </div>
+
+                    <div class="flex items-center gap-xs shrink-0">
+                      <button type="button" data-move-wishlist aria-label="Save 02 Deep Olive 6-Panel to wishlist" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                      </button>
+                      <button type="button" data-remove-item aria-label="Remove 02 Deep Olive 6-Panel from cart" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-md">
+                    <div class="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface">
+                      <button type="button" data-qty-dec aria-label="Decrease quantity of 02 Deep Olive 6-Panel" class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                      </button>
+                      <span data-qty-val data-design-text-token="mono-md" class="w-9 text-center font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+                      <button type="button" data-qty-inc aria-label="Increase quantity of 02 Deep Olive 6-Panel" class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <p data-line-total data-design-text-token="mono-md" class="font-mono text-mono-md font-medium text-light-on-surface tabular-nums">
+                      ₹599
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Empty Bag State -->
+            <div id="empty-cart-state" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-2xl text-center flex flex-col items-center gap-md">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shopping_bag</span>
+              </div>
+              <div class="flex flex-col gap-xs max-w-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                  your cart is empty
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Explore our small-batch unstructured twill, brushed wool, and 6-panel silhouettes.
+                </p>
+              </div>
+              <a href="/#featured" target="_top" class="mt-xs inline-flex items-center justify-center bg-light-primary text-light-on-primary px-xl py-md rounded-sm font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-obsidian">
+                <span data-design-text-token="label-lg">Explore Caps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="lg:col-span-5 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-lg md:p-xl lg:sticky lg:top-24 flex flex-col gap-lg cart-summary">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface pb-md border-b border-light-outline-variant">
+              Order Summary
+            </h2>
+
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
+                <span id="summary-subtotal" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,198</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Express Shipping</span>
+                <span id="summary-shipping" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹99</span>
+              </div>
+              <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg font-medium text-light-on-surface">Total</span>
+                <span id="summary-total" data-design-text-token="title-lg" class="font-mono text-title-lg font-medium text-light-on-surface tabular-nums">₹1,297</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="order-note" data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-light-on-surface-variant">
+                Order or Delivery Note (Optional)
+              </label>
+              <input id="order-note" type="text" placeholder="Gift wrap or preferred delivery window" class="w-full bg-light-surface border border-light-outline-variant rounded-sm px-md py-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-0 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-sm cart-customer-fields">
+              <label for="customer-name" class="font-body text-label-sm uppercase text-light-on-surface-variant">Name</label>
+              <input id="customer-name" type="text" required class="w-full bg-light-surface border border-light-outline-variant rounded-sm px-md py-sm font-body text-body-md text-light-on-surface">
+              <label for="customer-phone" class="font-body text-label-sm uppercase text-light-on-surface-variant">Phone</label>
+              <input id="customer-phone" type="tel" required class="w-full bg-light-surface border border-light-outline-variant rounded-sm px-md py-sm font-body text-body-md text-light-on-surface">
+              <label for="customer-address" class="font-body text-label-sm uppercase text-light-on-surface-variant">Address</label>
+              <input id="customer-address" type="text" required class="w-full bg-light-surface border border-light-outline-variant rounded-sm px-md py-sm font-body text-body-md text-light-on-surface">
+              <label for="customer-pincode" class="font-body text-label-sm uppercase text-light-on-surface-variant">Pincode</label>
+              <input id="customer-pincode" type="text" inputmode="numeric" required class="w-full bg-light-surface border border-light-outline-variant rounded-sm px-md py-sm font-body text-body-md text-light-on-surface">
+            </div>
+            <div class="flex flex-col gap-sm pt-xs">
+              <a id="checkout-whatsapp" href="https://wa.me/919633583766?text=Hi%20Seninum%2C%20I%20would%20like%20to%20order%3A%0A-%2001%20Unstructured%20Twill%20(Warm%20Ivory%20%C2%B7%20One%20Size)%20x1%20-%20%E2%82%B9599%0A-%2002%20Deep%20Olive%206-Panel%20(Deep%20Olive%20%C2%B7%20Deep%20Crown)%20x1%20-%20%E2%82%B9599%0AShipping%3A%20%E2%82%B999%0ATotal%3A%20%E2%82%B91%2C297" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm bg-light-primary text-light-on-primary px-lg py-md rounded-sm font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-obsidian focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Order on WhatsApp</span>
+              </a>
+
+              <a href="/#featured" target="_top" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center bg-transparent border border-light-outline-variant text-light-on-surface px-lg py-md rounded-sm font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Continue Shopping</span>
+              </a>
+            </div>
+
+            <div class="pt-xs flex items-center justify-center gap-xs text-light-on-surface-variant text-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">
+                Direct confirmation &amp; payment link via WhatsApp (9633583766)
+              </span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer id="footer-contact" class="bg-deep-olive text-warm-ivory mt-auto">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl py-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2xl">
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <div class="inline-flex items-center text-warm-ivory" aria-label="Seninum">
+              <svg width="48" height="35" viewBox="0 0 64 46" fill="none" aria-hidden="true" class="shrink-0">
+                <ellipse cx="27" cy="7" rx="3.2" ry="1.8" fill="currentColor"></ellipse>
+                <path d="M22.2 9.2C14.2 11.4 9.5 18.4 9.5 28.4C9.5 29.4 10.3 30 11.3 29.8L19.4 28.2C19.2 21.4 21.4 14.2 25.2 9.4C24.2 9 23.2 9 22.2 9.2Z" fill="currentColor"></path>
+                <path d="M27.6 9.6C23.6 14.4 21.6 21.2 21.8 27.6L38.4 24.4C37.8 18 34.8 12.4 30 9.4C29.2 9.2 28.4 9.3 27.6 9.6Z" fill="currentColor"></path>
+                <path d="M32.8 9.9C37.4 13.2 40 18.6 40.6 24.2L46.8 24.6C46.2 17 41.2 11.2 32.8 9.9Z" fill="currentColor"></path>
+                <path d="M18.2 30.8C23.2 28.4 31.8 26.2 39.2 26C46.2 25.8 52.8 29.6 56.2 35.2C57.4 37.2 55.6 39.4 53.2 38.6C50.4 37.6 48.2 35.2 45.2 34.2C41.2 32.8 36.8 35.2 32.6 37.8C28.4 40.4 23.6 38.4 18.2 30.8ZM47.2 33.4C49.6 34.2 51.4 35.6 53.4 36.6C51.2 33.2 47.8 31 44.2 30.8C45.2 31.6 46.2 32.6 47.2 33.4Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-sand max-w-xs text-pretty">
+              Minimalist headwear crafted in tactile natural fibers. Direct-to-wardrobe shipping and personal WhatsApp concierge.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe mb-xs">Shop</span>
+            <a href="/#featured" target="_top" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">All Caps</a>
+            <a href="/#featured" target="_top" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">Dad Caps</a>
+            <a href="/#featured" target="_top" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">6-Panel Canvas</a>
+            <a href="/#best-sellers" target="_top" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">Best Sellers</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe mb-xs">Concierge &amp; Contact</span>
+            <a href="https://wa.me/919633583766" class="font-body text-body-md text-warm-ivory hover:text-warm-sand inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span class="tabular-nums">WhatsApp: 9633583766</span>
+            </a>
+            <a href="tel:9633583766" class="font-body text-body-md text-warm-ivory hover:text-warm-sand inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+              <span class="tabular-nums">9633583766</span>
+            </a>
+            <a href="mailto:ziyadseninum@gmail.com" class="font-body text-body-md text-warm-ivory hover:text-warm-sand inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+              <span>ziyadseninum@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe mb-xs">Drop Notes</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-sand">Small-batch restock alerts only.</p>
+            <form class="flex flex-col sm:flex-row gap-sm pt-xs" onsubmit="event.preventDefault();">
+              <input type="email" aria-label="Email address for drop notes" placeholder="you@domain.com" class="flex-1 bg-obsidian border border-muted-taupe rounded-sm px-md py-sm font-body text-body-md text-warm-ivory placeholder:text-muted-taupe focus:border-warm-ivory focus:ring-0 focus:outline-none">
+              <button type="submit" class="bg-warm-ivory text-obsidian px-md py-sm rounded-sm uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-warm-sand">
+                <span data-design-text-token="label-sm">Join</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="mt-2xl pt-lg border-t border-muted-taupe/30 flex flex-col sm:flex-row items-center justify-between gap-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-warm-sand">© 2026 Seninum. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe">Direct WhatsApp Checkout Available</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var FREE_SHIPPING_THRESHOLD = 1999;
+      var SHIPPING_FEE = 99;
+
+      var itemsListEl = document.getElementById('cart-items-list');
+      var emptyStateEl = document.getElementById('empty-cart-state');
+      var bagCountEl = document.getElementById('bag-count');
+      var headerCountEl = document.getElementById('cart-header-count');
+      var subtotalEl = document.getElementById('summary-subtotal');
+      var shippingEl = document.getElementById('summary-shipping');
+      var totalEl = document.getElementById('summary-total');
+      var progressTextEl = document.getElementById('shipping-progress-text');
+      var progressPctEl = document.getElementById('shipping-progress-pct');
+      var progressBarEl = document.getElementById('shipping-progress-bar');
+      var checkoutBtn = document.getElementById('checkout-whatsapp');
+      var orderNoteInput = document.getElementById('order-note');
+      var customerNameInput = document.getElementById('customer-name');
+      var customerPhoneInput = document.getElementById('customer-phone');
+      var customerAddressInput = document.getElementById('customer-address');
+      var customerPincodeInput = document.getElementById('customer-pincode');
+
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN');
+      }
+
+      function recalculateCart() {
+        var items = document.querySelectorAll('[data-cart-item]');
+        var totalQty = 0;
+        var subtotal = 0;
+        var lines = [];
+
+        items.forEach(function (item) {
+          var price = parseInt(item.getAttribute('data-item-price') || '599', 10);
+          var qtyEl = item.querySelector('[data-qty-val]');
+          var lineTotalEl = item.querySelector('[data-line-total]');
+          var qty = qtyEl ? parseInt(qtyEl.textContent || '1', 10) : 1;
+          var lineTotal = price * qty;
+          totalQty += qty;
+          subtotal += lineTotal;
+
+          if (lineTotalEl) {
+            lineTotalEl.textContent = formatINR(lineTotal);
+          }
+
+          var name = item.getAttribute('data-item-name') || 'Cap';
+          var variant = item.getAttribute('data-item-variant') || '';
+          lines.push('- ' + name + ' (' + variant + ') x' + qty + ' @ ' + formatINR(price) + ' = ' + formatINR(lineTotal));
+        });
+
+        var isEmpty = items.length === 0;
+        if (itemsListEl) {
+          if (isEmpty) {
+            itemsListEl.setAttribute('hidden', '');
+          } else {
+            itemsListEl.removeAttribute('hidden');
+          }
+        }
+        if (emptyStateEl) {
+          if (isEmpty) {
+            emptyStateEl.removeAttribute('hidden');
+          } else {
+            emptyStateEl.setAttribute('hidden', '');
+          }
+        }
+
+        var shipping = isEmpty ? 0 : (subtotal>= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
+        var total = subtotal + shipping;
+
+        if (bagCountEl) bagCountEl.textContent = String(totalQty);
+        if (headerCountEl) headerCountEl.textContent = totalQty === 1 ? '1 item' : totalQty + ' items';
+        if (subtotalEl) subtotalEl.textContent = formatINR(subtotal);
+        if (shippingEl) {
+          shippingEl.textContent = isEmpty ? '₹0' : (shipping === 0 ? 'Complimentary' : formatINR(shipping));
+        }
+        if (totalEl) totalEl.textContent = formatINR(total);
+
+        var pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+        if (progressBarEl) progressBarEl.style.width = pct + '%';
+        if (progressPctEl) progressPctEl.textContent = pct + '%';
+        if (progressTextEl) {
+          if (subtotal>= FREE_SHIPPING_THRESHOLD) {
+            progressTextEl.textContent = 'Complimentary express shipping unlocked.';
+          } else {
+            var remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+            progressTextEl.textContent = 'Add ' + formatINR(remaining) + ' more for complimentary express shipping.';
+          }
+        }
+
+        if (checkoutBtn) {
+          if (isEmpty) {
+            checkoutBtn.setAttribute('aria-disabled', 'true');
+            checkoutBtn.classList.add('opacity-50', 'pointer-events-none');
+            checkoutBtn.href = '#';
+          } else {
+            checkoutBtn.removeAttribute('aria-disabled');
+            checkoutBtn.classList.remove('opacity-50', 'pointer-events-none');
+            var note = orderNoteInput && orderNoteInput.value.trim() ? '\nNote: ' + orderNoteInput.value.trim() : '';
+            var msg = 'Hi Seninum, I would like to order:\n' +
+              'Name: ' + customerNameInput.value.trim() + '\n' +
+              'Phone: ' + customerPhoneInput.value.trim() + '\n' +
+              'Address: ' + customerAddressInput.value.trim() + '\n' +
+              'Pincode: ' + customerPincodeInput.value.trim() + '\n' +
+              lines.join('\n') +
+              '\nShipping: ' + (shipping === 0 ? 'Complimentary' : formatINR(shipping)) +
+              '\nTotal: ' + formatINR(total) + note;
+            checkoutBtn.href = 'https://wa.me/919633583766?text=' + encodeURIComponent(msg);
+          }
+        }
+      }
+
+      var wishlistCountEl = document.getElementById('wishlist-count');
+      var wishlistCount = 2;
+
+      document.querySelectorAll('[data-cart-item]').forEach(function (item) {
+        var decBtn = item.querySelector('[data-qty-dec]');
+        var incBtn = item.querySelector('[data-qty-inc]');
+        var removeBtn = item.querySelector('[data-remove-item]');
+        var wishlistBtn = item.querySelector('[data-move-wishlist]');
+        var qtyEl = item.querySelector('[data-qty-val]');
+
+        if (decBtn && qtyEl) {
+          decBtn.addEventListener('click', function () {
+            var qty = parseInt(qtyEl.textContent || '1', 10);
+            if (qty> 1) {
+              qtyEl.textContent = String(qty - 1);
+              recalculateCart();
+            }
+          });
+        }
+
+        if (incBtn && qtyEl) {
+          incBtn.addEventListener('click', function () {
+            var qty = parseInt(qtyEl.textContent || '1', 10);
+            qtyEl.textContent = String(qty + 1);
+            recalculateCart();
+          });
+        }
+
+        if (wishlistBtn) {
+          wishlistBtn.addEventListener('click', function () {
+            wishlistCount += 1;
+            if (wishlistCountEl) wishlistCountEl.textContent = String(wishlistCount);
+            item.remove();
+            recalculateCart();
+          });
+        }
+
+        if (removeBtn) {
+          removeBtn.addEventListener('click', function () {
+            item.remove();
+            recalculateCart();
+          });
+        }
+      });
+
+      if (orderNoteInput) {
+        orderNoteInput.addEventListener('input', recalculateCart);
+      }
+      [customerNameInput, customerPhoneInput, customerAddressInput, customerPincodeInput].forEach(function (input) {
+        if (input) input.addEventListener('input', recalculateCart);
+      });
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', function (event) {
+          var fields = [customerNameInput, customerPhoneInput, customerAddressInput, customerPincodeInput];
+          var invalidField = fields.find(function (input) { return !input || !input.checkValidity(); });
+          if (invalidField) {
+            event.preventDefault();
+            invalidField.reportValidity();
+          }
+        });
+      }
+
+      recalculateCart();
+    })();
+  </script>
+
+
+<script src="/designs/store.js"></script></body></html>

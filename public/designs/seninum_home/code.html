@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seninum — Modern Minimalist Caps</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F5EF',
+        'warm-sand': '#E8DFD0',
+        'muted-taupe': '#B7A98F',
+        'deep-olive': '#292820',
+        'obsidian': '#171717',
+        'light-primary': '#292820',
+        'light-on-primary': '#F8F5EF',
+        'light-secondary': '#B7A98F',
+        'light-on-secondary': '#171717',
+        'light-surface': '#F8F5EF',
+        'light-surface-container-low': '#F3F0EA',
+        'light-surface-container': '#E8DFD0',
+        'light-surface-container-high': '#EAE1D2',
+        'light-on-surface': '#171717',
+        'light-on-surface-variant': '#4B463B',
+        'light-outline': '#7D766A',
+        'light-outline-variant': '#CEC5B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0em', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/designs/button-interactions.css"></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-deep-olive text-warm-ivory border-b border-muted-taupe/30">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl py-xs flex items-center justify-center text-center">
+        <p data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-widest text-warm-sand">
+          New arrivals: Everyday caps at ₹599  ·  WhatsApp Concierge: 9633583766
+        </p>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl h-16 flex items-center justify-between gap-md">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#top" aria-label="Seninum Home" class="inline-flex items-center text-light-on-surface hover:opacity-80 transition-opacity duration-state-change">
+          <img src="/logo.png" alt="Seninum" style="height:44px;width:auto">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="#top" class="font-body text-label-lg uppercase text-light-on-surface border-b border-light-primary pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#featured" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Shop</span>
+          </a>
+          <a href="#best-sellers" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Best Sellers</span>
+          </a>
+          <a href="#footer-contact" class="font-body text-label-lg uppercase text-light-on-surface-variant hover:text-light-on-surface pb-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Utility Actions -->
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Search caps" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <a href="/wishlist" target="_top" aria-label="Open wishlist" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span id="wishlist-count" data-design-text-token="label-sm" class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+
+          <button id="bag-btn" type="button" aria-label="Open shopping cart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" data-design-text-token="label-sm" class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm flex items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-nav" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface px-lg py-md flex flex-col gap-md">
+        <a href="#top" class="font-body text-label-lg uppercase text-light-on-surface py-xs">Home</a>
+        <a href="#featured" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Shop</a>
+        <a href="#best-sellers" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Best Sellers</a>
+        <a href="#footer-contact" class="font-body text-label-lg uppercase text-light-on-surface-variant py-xs">Contact</a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start gap-lg">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-light-on-surface-variant">Autumn / Winter Capsule</span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Architectural Headwear for Quiet Days</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Cut from 320gsm enzyme-washed cotton twill, Japanese fine-wale corduroy, and brushed merino wool. Designed in small batches for effortless daily proportion.</p>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <a href="#featured" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-xl py-md rounded-sm uppercase transition-colors duration-state-change ease-state-change hover:bg-obsidian focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.99]">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Explore Collection</span>
+              </a>
+
+              <a href="#best-sellers" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-transparent text-light-on-surface border border-light-primary px-xl py-md rounded-sm uppercase transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.99]">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">View Best Sellers</span>
+              </a>
+            </div>
+
+            <div class="w-full grid grid-cols-3 gap-md pt-lg mt-sm border-t border-light-outline-variant">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">320 GSM</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Organic Twill</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">Brass</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Antique Clasp</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">Small Batch</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Numbered Runs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative bg-light-surface-container rounded overflow-hidden border border-light-outline-variant aspect-[4/3]">
+              <img src="images/image_1.png" alt="Unstructured warm sand cotton twill cap on a travertine plinth in morning light" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]">
+              <a href="/product" target="_top" class="absolute bottom-md left-md right-md sm:right-auto bg-light-surface/95 border border-light-outline-variant rounded-sm px-md py-sm flex items-center justify-between gap-lg transition-colors duration-state-change hover:border-light-primary">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-light-on-surface-variant block">Featured Silhouette</span>
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">01 Unstructured Twill — ₹599</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section aria-labelledby="categories-heading" class="max-w-7xl mx-auto px-lg md:px-2xl py-2xl border-t border-light-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-light-on-surface-variant">Silhouettes</span>
+            <h2 id="categories-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Shop by Category</h2>
+          </div>
+          <a href="#featured" class="font-body text-label-lg uppercase text-light-on-surface hover:text-light-on-surface-variant inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">View All Caps</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+          <!-- Category 1 -->
+          <a href="#featured" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative aspect-[4/3] w-full bg-light-surface-container rounded-lg overflow-hidden flex items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="images/image_2.png" alt="Deep olive unstructured cotton dad cap" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-obsidian/20 to-transparent" aria-hidden="true"></div>
+            <header class="relative z-10 w-full p-lg flex items-center justify-between gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-warm-ivory">Dad Caps</h3>
+              <span class="material-symbols-outlined text-warm-ivory transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </header>
+          </a>
+
+          <!-- Category 2 -->
+          <a href="#featured" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative aspect-[4/3] w-full bg-light-surface-container rounded-lg overflow-hidden flex items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="images/image_3.png" alt="Muted taupe structured 6-panel canvas cap" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-obsidian/20 to-transparent" aria-hidden="true"></div>
+            <header class="relative z-10 w-full p-lg flex items-center justify-between gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-warm-ivory">Structured 6-Panel</h3>
+              <span class="material-symbols-outlined text-warm-ivory transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </header>
+          </a>
+
+          <!-- Category 3 -->
+          <a href="#featured" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative aspect-[4/3] w-full bg-light-surface-container rounded-lg overflow-hidden flex items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="images/image_4.png" alt="Obsidian black brushed wool cap" class="absolute inset-0 w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-obsidian/20 to-transparent" aria-hidden="true"></div>
+            <header class="relative z-10 w-full p-lg flex items-center justify-between gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-warm-ivory">Brushed Wool</h3>
+              <span class="material-symbols-outlined text-warm-ivory transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </header>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section id="featured" aria-labelledby="featured-heading" class="max-w-7xl mx-auto px-lg md:px-2xl py-2xl border-t border-light-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-light-on-surface-variant">New Arrivals</span>
+            <h2 id="featured-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Featured Products</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <button type="button" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="inline-flex items-center px-md py-sm rounded-full border border-light-primary bg-light-primary text-light-on-primary uppercase transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">All</span>
+            </button>
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface uppercase transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Cotton Twill</span>
+            </button>
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface uppercase transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Corduroy</span>
+            </button>
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-md py-sm rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface uppercase transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">Wool</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl items-stretch">
+          <!-- Product 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col h-full gap-md">
+            <div class="relative bg-light-surface-container rounded-lg aspect-[3/4] w-full overflow-hidden">
+              <a href="/product" target="_top" class="block w-full h-full">
+                <img src="images/image_5.png" alt="01 Unstructured Twill Cap in Warm Ivory" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+              </a>
+              <button type="button" data-wishlist-toggle="01 Unstructured Twill" aria-pressed="true" aria-label="Save 01 Unstructured Twill to wishlist" class="absolute top-sm right-sm inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/90 text-light-error transition-colors duration-state-change hover:bg-light-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+              </button>
+              <span data-design-text-token="label-sm" class="absolute bottom-sm left-sm bg-light-surface/90 text-light-on-surface px-sm py-xs rounded-full font-body text-label-sm uppercase">Signature</span>
+              <button type="button" data-add-to-bag="01 Unstructured Twill" aria-label="Add 01 Unstructured Twill to cart" class="absolute bottom-sm right-sm inline-flex items-center gap-xs py-xs px-md bg-light-primary text-light-on-primary rounded-full uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-obsidian">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <a href="/product" target="_top" class="hover:underline">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">01 Unstructured Twill</h3>
+                </a>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Warm Ivory</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹599</span>
+            </header>
+            <div class="pt-xs border-t border-light-outline-variant flex items-center justify-between mt-auto">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-full bg-warm-ivory border border-light-outline-variant" title="Warm Ivory"></span>
+                <span class="w-3 h-3 rounded-full bg-warm-sand border border-light-outline-variant" title="Warm Sand"></span>
+                <span class="w-3 h-3 rounded-full bg-deep-olive border border-light-outline-variant" title="Deep Olive"></span>
+              </div>
+              <a href="/product" target="_top" class="font-body text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Details</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col h-full gap-md">
+            <div class="relative bg-light-surface-container rounded-lg aspect-[3/4] w-full overflow-hidden">
+              <a href="/product" target="_top" class="block w-full h-full">
+                <img src="images/image_6.png" alt="02 Field 5-Panel Cap in Deep Olive" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+              </a>
+              <button type="button" data-wishlist-toggle="02 Field 5-Panel" aria-pressed="false" aria-label="Save 02 Field 5-Panel to wishlist" class="absolute top-sm right-sm inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface transition-colors duration-state-change hover:bg-light-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+              </button>
+              <span data-design-text-token="label-sm" class="absolute bottom-sm left-sm bg-light-surface/90 text-light-on-surface px-sm py-xs rounded-full font-body text-label-sm uppercase">New</span>
+              <button type="button" data-add-to-bag="02 Field 5-Panel" aria-label="Add 02 Field 5-Panel to cart" class="absolute bottom-sm right-sm inline-flex items-center gap-xs py-xs px-md bg-light-primary text-light-on-primary rounded-full uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-obsidian">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <a href="/product" target="_top" class="hover:underline">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">02 Field 5-Panel</h3>
+                </a>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Deep Olive</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹599</span>
+            </header>
+            <div class="pt-xs border-t border-light-outline-variant flex items-center justify-between mt-auto">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-full bg-deep-olive border border-light-outline-variant" title="Deep Olive"></span>
+                <span class="w-3 h-3 rounded-full bg-obsidian border border-light-outline-variant" title="Obsidian"></span>
+              </div>
+              <a href="/product" target="_top" class="font-body text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Details</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col h-full gap-md">
+            <div class="relative bg-light-surface-container rounded-lg aspect-[3/4] w-full overflow-hidden">
+              <a href="/product" target="_top" class="block w-full h-full">
+                <img src="images/image_7.png" alt="03 Fine-Wale Corduroy Cap in Muted Taupe" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+              </a>
+              <button type="button" data-wishlist-toggle="03 Fine-Wale Cord" aria-pressed="true" aria-label="Save 03 Fine-Wale Cord to wishlist" class="absolute top-sm right-sm inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/90 text-light-error transition-colors duration-state-change hover:bg-light-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+              </button>
+              <span data-design-text-token="label-sm" class="absolute bottom-sm left-sm bg-light-surface/90 text-light-on-surface px-sm py-xs rounded-full font-body text-label-sm uppercase">Corduroy</span>
+              <button type="button" data-add-to-bag="03 Fine-Wale Cord" aria-label="Add 03 Fine-Wale Cord to cart" class="absolute bottom-sm right-sm inline-flex items-center gap-xs py-xs px-md bg-light-primary text-light-on-primary rounded-full uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-obsidian">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <a href="/product" target="_top" class="hover:underline">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">03 Fine-Wale Cord</h3>
+                </a>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Muted Taupe</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹599</span>
+            </header>
+            <div class="pt-xs border-t border-light-outline-variant flex items-center justify-between mt-auto">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-full bg-muted-taupe border border-light-outline-variant" title="Muted Taupe"></span>
+                <span class="w-3 h-3 rounded-full bg-warm-sand border border-light-outline-variant" title="Warm Sand"></span>
+              </div>
+              <a href="/product" target="_top" class="font-body text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Details</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col h-full gap-md">
+            <div class="relative bg-light-surface-container rounded-lg aspect-[3/4] w-full overflow-hidden">
+              <a href="/product" target="_top" class="block w-full h-full">
+                <img src="images/image_8.png" alt="04 Brushed Merino Cap in Obsidian" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+              </a>
+              <button type="button" data-wishlist-toggle="04 Brushed Merino" aria-pressed="false" aria-label="Save 04 Brushed Merino to wishlist" class="absolute top-sm right-sm inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface transition-colors duration-state-change hover:bg-light-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+              </button>
+              <span data-design-text-token="label-sm" class="absolute bottom-sm left-sm bg-light-surface/90 text-light-on-surface px-sm py-xs rounded-full font-body text-label-sm uppercase">Wool</span>
+              <button type="button" data-add-to-bag="04 Brushed Merino" aria-label="Add 04 Brushed Merino to cart" class="absolute bottom-sm right-sm inline-flex items-center gap-xs py-xs px-md bg-light-primary text-light-on-primary rounded-full uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-obsidian">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-sm">
+              <div>
+                <a href="/product" target="_top" class="hover:underline">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">04 Brushed Merino</h3>
+                </a>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Obsidian</p>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹599</span>
+            </header>
+            <div class="pt-xs border-t border-light-outline-variant flex items-center justify-between mt-auto">
+              <div class="flex items-center gap-xs">
+                <span class="w-3 h-3 rounded-full bg-obsidian border border-light-outline-variant" title="Obsidian"></span>
+                <span class="w-3 h-3 rounded-full bg-deep-olive border border-light-outline-variant" title="Deep Olive"></span>
+              </div>
+              <a href="/product" target="_top" class="font-body text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center gap-xs transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Details</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Atelier Materiality Showcase -->
+      <section aria-labelledby="atelier-heading" class="bg-deep-olive text-warm-ivory border-t border-muted-taupe/30 py-2xl md:py-3xl">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
+            <div class="lg:col-span-5">
+              <div class="rounded overflow-hidden border border-muted-taupe/40 aspect-[4/3] bg-obsidian">
+                <img src="images/image_9.png" alt="Close-up of brushed antique brass clasp and washed cotton twill strap" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]">
+              </div>
+            </div>
+            <div class="lg:col-span-7 flex flex-col items-start gap-md">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe">Atelier Craft</span>
+              <h2 id="atelier-heading" data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-warm-ivory text-balance">
+                Tactile hardware, measured drape, zero loud branding.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-warm-sand max-w-prose text-pretty">
+                Every Seninum cap is enzyme-washed for a lived-in handfeel from day one, finished with tonal interior sweatbands and solid brushed brass sliders built to patina quietly over years of wear.
+              </p>
+              <a href="/product" target="_top" class="inline-flex items-center gap-xs font-body text-label-lg uppercase text-warm-ivory border-b border-muted-taupe pb-xs hover:text-warm-sand hover:border-warm-sand transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Inspect 01 Unstructured Twill</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Sellers Section -->
+      <section id="best-sellers" aria-labelledby="bestsellers-heading" class="bg-light-surface-container-low border-t border-light-outline-variant py-2xl md:py-3xl">
+        <div class="max-w-7xl mx-auto px-lg md:px-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-light-on-surface-variant">Community Favorites</span>
+              <h2 id="bestsellers-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Best Sellers</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">
+              Our most re-ordered silhouettes, finished with tonal interior taping and adjustable brass hardware.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <!-- Best Seller 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col h-full gap-md">
+              <div class="relative bg-light-surface-container rounded-lg aspect-[3/4] w-full overflow-hidden">
+                <a href="/product" target="_top" class="block w-full h-full">
+                  <img src="images/image_3.png" alt="05 Atelier 6-Panel Canvas in Warm Sand" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                </a>
+                <span data-design-text-token="label-sm" class="absolute bottom-sm left-sm bg-light-surface/90 text-light-on-surface px-sm py-xs rounded-full font-body text-label-sm uppercase">No. 1 Ordered</span>
+                <button type="button" data-add-to-bag="05 Atelier 6-Panel Canvas" aria-label="Add 05 Atelier 6-Panel Canvas to cart" class="absolute bottom-sm right-sm inline-flex items-center gap-xs py-xs px-md bg-light-primary text-light-on-primary rounded-full uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-obsidian">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-sm">Add</span>
+                </button>
+              </div>
+              <header class="flex items-start justify-between gap-sm">
+                <div>
+                  <a href="/product" target="_top" class="hover:underline">
+                    <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">05 Atelier 6-Panel Canvas</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Structured crown · Muted Taupe</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹599</span>
+              </header>
+            </article>
+
+            <!-- Best Seller 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex flex-col h-full gap-md">
+              <div class="relative bg-light-surface-container rounded-lg aspect-[3/4] w-full overflow-hidden">
+                <a href="/product" target="_top" class="block w-full h-full">
+                  <img src="images/image_4.png" alt="07 Heavyweight Wool Cap in Obsidian" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                </a>
+                <span data-design-text-token="label-sm" class="absolute bottom-sm left-sm bg-light-surface/90 text-light-on-surface px-sm py-xs rounded-full font-body text-label-sm uppercase">Restock</span>
+                <button type="button" data-add-to-bag="07 Heavyweight Wool" aria-label="Add 07 Heavyweight Wool to cart" class="absolute bottom-sm right-sm inline-flex items-center gap-xs py-xs px-md bg-light-primary text-light-on-primary rounded-full uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-obsidian">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-sm">Add</span>
+                </button>
+              </div>
+              <header class="flex items-start justify-between gap-sm">
+                <div>
+                  <a href="/product" target="_top" class="hover:underline">
+                    <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">07 Heavyweight Wool</h3>
+                  </a>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Brushed merino · Obsidian</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹599</span>
+              </header>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer-contact" class="bg-deep-olive text-warm-ivory border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl py-2xl md:py-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-xl">
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <div class="inline-flex items-center text-warm-ivory" aria-label="Seninum">
+              <img src="/logo.png" alt="Seninum" style="height:44px;width:auto">
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-sand max-w-xs text-pretty">
+              Minimalist headwear crafted in tactile natural fibers. Direct-to-wardrobe shipping and personal WhatsApp concierge.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe mb-xs">Shop</span>
+            <a href="#featured" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">All Caps</a>
+            <a href="#featured" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">Dad Caps</a>
+            <a href="#featured" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">6-Panel Canvas</a>
+            <a href="#best-sellers" class="font-body text-body-md text-warm-ivory hover:text-warm-sand transition-colors duration-state-change">Best Sellers</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe mb-xs">Concierge &amp; Contact</span>
+            <a href="https://wa.me/919633583766" class="font-body text-body-md text-warm-ivory hover:text-warm-sand inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+              <span class="tabular-nums">WhatsApp: 9633583766</span>
+            </a>
+            <a href="tel:9633583766" class="font-body text-body-md text-warm-ivory hover:text-warm-sand inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+              <span class="tabular-nums">9633583766</span>
+            </a>
+            <a href="mailto:ziyadseninum@gmail.com" class="font-body text-body-md text-warm-ivory hover:text-warm-sand inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+              <span>ziyadseninum@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe mb-xs">Drop Notes</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-sand">Small-batch restock alerts only.</p>
+            <form class="flex flex-col sm:flex-row gap-sm pt-xs" onsubmit="event.preventDefault();">
+              <input type="email" aria-label="Email address for drop notes" placeholder="you@domain.com" class="flex-1 bg-obsidian border border-muted-taupe rounded-sm px-md py-sm font-body text-body-md text-warm-ivory placeholder:text-muted-taupe focus:border-warm-ivory focus:ring-0 focus:outline-none">
+              <button type="submit" class="bg-warm-ivory text-obsidian px-md py-sm rounded-sm uppercase font-body text-label-sm transition-colors duration-state-change hover:bg-warm-sand">
+                <span data-design-text-token="label-sm">Join</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="mt-2xl pt-lg border-t border-muted-taupe/30 flex flex-col sm:flex-row items-center justify-between gap-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-warm-sand">© 2026 Seninum. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase text-muted-taupe">Direct WhatsApp Checkout Available</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bag Toast Notification -->
+    <div id="bag-toast" hidden role="status" aria-live="polite" class="fixed bottom-lg right-lg z-40 bg-obsidian text-warm-ivory px-lg py-md rounded-sm border border-muted-taupe flex items-center gap-md transition-opacity duration-surface-enter ease-surface-enter">
+      <span class="material-symbols-outlined text-[18px] text-warm-sand" aria-hidden="true">check_circle</span>
+      <span id="bag-toast-text" data-design-text-token="body-md" class="font-body text-body-md">added to cart</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileNav.hasAttribute('hidden');
+          if (isHidden) {
+            mobileNav.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileNav.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var bagCount = 0;
+      var bagCountEl = document.getElementById('bag-count');
+      var toastEl = document.getElementById('bag-toast');
+      var toastTextEl = document.getElementById('bag-toast-text');
+      var toastTimer = null;
+
+      var addButtons = document.querySelectorAll('[data-add-to-bag]');
+      addButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          if (bagCountEl) {
+            bagCountEl.textContent = String(bagCount);
+          }
+          var itemName = btn.getAttribute('data-add-to-bag') || 'Cap';
+          if (toastEl && toastTextEl) {
+            toastTextEl.textContent = itemName + ' added to cart';
+            toastEl.removeAttribute('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+              toastEl.setAttribute('hidden', '');
+            }, 2400);
+          }
+        });
+      });
+
+      var wishlistCount = 2;
+      var wishlistCountEl = document.getElementById('wishlist-count');
+      document.querySelectorAll('[data-wishlist-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isSaved = btn.getAttribute('aria-pressed') === 'true';
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var itemName = btn.getAttribute('data-wishlist-toggle') || 'Cap';
+          if (isSaved) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('text-light-error');
+            btn.classList.add('text-light-on-surface');
+            if (icon) icon.textContent = 'favorite_border';
+            wishlistCount = Math.max(0, wishlistCount - 1);
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('text-light-on-surface');
+            btn.classList.add('text-light-error');
+            if (icon) icon.textContent = 'favorite';
+            wishlistCount += 1;
+          }
+          if (wishlistCountEl) wishlistCountEl.textContent = String(wishlistCount);
+          if (toastEl && toastTextEl) {
+            toastTextEl.textContent = itemName + (isSaved ? ' removed from wishlist' : ' saved to wishlist');
+            toastEl.removeAttribute('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+              toastEl.setAttribute('hidden', '');
+            }, 2400);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+<script src="/designs/store.js"></script></body></html>
